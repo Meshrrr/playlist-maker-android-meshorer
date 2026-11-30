@@ -8,6 +8,8 @@
         android:minSdkVersion="29"
         android:targetSdkVersion="36" />
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <permission
         android:name="com.practicum.playlist_maker_android_meshorer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
@@ -38,8 +40,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name="ui.search.SearchScreen" />
-        <activity android:name="ui.settings.SettingsScreen" />
         <activity
             android:name="androidx.activity.ComponentActivity"
             android:exported="true"

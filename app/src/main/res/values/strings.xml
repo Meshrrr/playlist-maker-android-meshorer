@@ -15,9 +15,15 @@
     <string name="mail">volframhome@gmail.com</string>
     <string name="url_agreement">https://yandex.ru/legal/practicum_offer/ru/</string>
     <string name="playlist_screen_text">Плейлисты</string>
-
-
-
-
+    <string name="new_playlist_title">Новый плейлист</string>
+    <string name="playlist_name_hint">Название плейлиста</string>
+    <string name="playlist_description_hint">Описание</string>
+    <string name="save">Сохранить</string>
+    <string name="favorites_title">Избранное</string>
+    <string name="favorites_empty">Здесь пока пусто</string>
+    <string name="nothing_found">Ничего не найдено</string>
+    <string name="server_error">На сервере произошла ошибка</string>
+    <string name="refresh">Обновить</string>
+    <string name="playlist_details_title">Плейлист</string>
 
 </resources>

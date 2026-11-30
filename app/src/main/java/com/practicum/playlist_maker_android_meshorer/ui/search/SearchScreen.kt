@@ -36,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -46,10 +47,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import coil.compose.AsyncImage
 import com.practicum.playlist_maker_android_meshorer.R
 import com.practicum.playlist_maker_android_meshorer.data.network.Track
 import com.practicum.playlist_maker_android_meshorer.ui.HistoryRequest
@@ -152,14 +155,17 @@ fun SearchScreen(
                 )
                     },
             trailingIcon = {
-                Icon(imageVector = Icons.Default.Clear,
-                    modifier = Modifier.size(16.dp).clickable {
-                        text = ""
-                        viewModel.clearSearch()
-                    },
-                    contentDescription = null,
+                if (text.isNotEmpty()) {
+                    Icon(imageVector = Icons.Default.Clear,
+                        modifier = Modifier.size(16.dp).clickable {
+                            text = ""
+                            focusManager.clearFocus()
+                            viewModel.clearSearch()
+                        },
+                        contentDescription = null,
 
-                    )
+                        )
+                }
 
             }
         )
@@ -203,10 +209,7 @@ fun SearchScreen(
                     val tracks = (screenState as SearchState.Success).foundList
 
                     if(tracks.isEmpty()) {
-                        Box(modifier = Modifier.fillMaxSize(),
-                            ) {
-                            Text("Ничего не найдено", fontSize = 18.sp)
-                        }
+                        NothingFoundPlaceholder()
                     } else {
 
                         LazyColumn(modifier = Modifier.fillMaxSize(),
@@ -225,11 +228,7 @@ fun SearchScreen(
             }
 
             is SearchState.Fail -> {
-                val error = (screenState as SearchState.Fail).error
-                Box(modifier = Modifier.fillMaxSize().background(Color.White)) {
-                    Text("Ошибка: $error", fontSize = 14.sp,
-                        color = Color.Red)
-                }
+                ServerErrorPlaceholder(onRetry = { viewModel.searchLastQuery() })
             }
 
         }
@@ -246,27 +245,84 @@ private fun SearchPreview() {
 @Composable
 fun TrackListItem(track: Track, onClick: () -> Unit) {
 
-    Row(modifier = Modifier.fillMaxWidth().clickable(onClick = { onClick() }),
+    Row(modifier = Modifier.fillMaxWidth().clickable(onClick = { onClick() }).padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically) {
 
-        Image(modifier = Modifier.size(40.dp),
-            contentDescription = "Трэк - ${track.trackName}",
-            painter = painterResource(id=R.drawable.playlist_icon))
+        AsyncImage(
+            model = track.image,
+            contentDescription = "Обложка ${track.trackName}",
+            modifier = Modifier.size(45.dp).clip(RoundedCornerShape(4.dp)),
+            placeholder = painterResource(id = R.drawable.playlist_icon),
+            error = painterResource(id = R.drawable.playlist_icon)
+        )
 
 
-        Column(modifier = Modifier.weight(1f),
+        Column(modifier = Modifier.weight(1f).padding(start = 8.dp),
             horizontalAlignment = Alignment.Start) {
             Text(track.trackName,
-                fontWeight = FontWeight.Bold)
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis)
             Text(track.artistName,
-                color = Color.Gray)
+                color = Color.Gray,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis)
         }
 
-        Column(modifier = Modifier.weight(1f),
-            ) {
-            Text(text = track.trackTime, fontSize = 14.sp, color = Color.Gray)
-        }
+        Text(text = track.trackTime, fontSize = 14.sp, color = Color.Gray)
 
+    }
+}
+
+@Composable
+private fun NothingFoundPlaceholder() {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Image(
+            modifier = Modifier.size(120.dp),
+            contentDescription = null,
+            painter = painterResource(id = R.drawable.ic_nothing_found)
+        )
+        Text(
+            text = stringResource(id = R.string.nothing_found),
+            fontSize = 18.sp,
+            modifier = Modifier.padding(top = 16.dp)
+        )
+    }
+}
+
+@Composable
+private fun ServerErrorPlaceholder(onRetry: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Image(
+            modifier = Modifier.size(120.dp),
+            contentDescription = null,
+            painter = painterResource(id = R.drawable.ic_server_error)
+        )
+        Text(
+            text = stringResource(id = R.string.server_error),
+            fontSize = 18.sp,
+            modifier = Modifier.padding(top = 16.dp)
+        )
+        Button(
+            onClick = onRetry,
+            modifier = Modifier.padding(top = 16.dp),
+            colors = ButtonDefaults.buttonColors(Color(55, 114, 231)),
+            content = {
+                Text(
+                    text = stringResource(id = R.string.refresh),
+                    fontSize = 16.sp,
+                    color = Color.White
+                )
+            }
+        )
     }
 }
 

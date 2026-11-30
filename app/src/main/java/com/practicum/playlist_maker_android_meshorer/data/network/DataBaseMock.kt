@@ -50,7 +50,13 @@ class DataBaseMock (val scope: CoroutineScope) {
     }
 
     fun getPlaylist(id: Long): Flow<Playlist?> = flow {
-        emit(playlists.find { it.id == id })
+        val playlist = playlists.find { it.id == id }
+        if (playlist == null) {
+            emit(null)
+        } else {
+            val playlistTracks = tracks.filter { it.playlistId == id }
+            emit(playlist.copy(tracks = playlistTracks))
+        }
     }
 
     fun addNewPlaylist(name: String, description: String) {
@@ -77,8 +83,19 @@ class DataBaseMock (val scope: CoroutineScope) {
     }
 
     fun insertTrack(track: Track) {
-        tracks.removeIf { it.id == track.id }
-        tracks.add(track)
+        val existing = tracks.find {
+            (track.id != 0L && it.id == track.id) ||
+                (it.trackName == track.trackName && it.artistName == track.artistName)
+        }
+
+        val trackToSave = when {
+            existing != null -> track.copy(id = existing.id)
+            track.id == 0L -> track.copy(id = (tracks.maxOfOrNull { it.id } ?: 0L) + 1L)
+            else -> track
+        }
+
+        tracks.removeIf { it.id == trackToSave.id }
+        tracks.add(trackToSave)
     }
 
     fun getFavoriteTracks(): Flow<List<Track>> = flow {

@@ -2,21 +2,21 @@ package com.practicum.playlist_maker_android_meshorer.ui.playlist
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.practicum.playlist_maker_android_meshorer.creator.Creator
 import com.practicum.playlist_maker_android_meshorer.data.network.Playlist
-import com.practicum.playlist_maker_android_meshorer.data.network.PlaylistRepositoryImpl
 import com.practicum.playlist_maker_android_meshorer.data.network.Track
-import com.practicum.playlist_maker_android_meshorer.data.network.TracksRepositoryImpl
 import com.practicum.playlist_maker_android_meshorer.domain.api.PlaylistsRepository
 import com.practicum.playlist_maker_android_meshorer.domain.api.TracksRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 
 class PlaylistViewModel(): ViewModel() {
 
-    private val playlistRepository: PlaylistsRepository = PlaylistRepositoryImpl(scope = viewModelScope)
-    private val tracksRepository: TracksRepository = TracksRepositoryImpl(scope = viewModelScope)
+    private val playlistRepository: PlaylistsRepository = Creator.getPlaylistsRepository(viewModelScope)
+    private val tracksRepository: TracksRepository = Creator.getTracksRepository(viewModelScope)
 
     val playlists: Flow<List<Playlist>> = flow {
         val collectedPlaylists = mutableListOf<Playlist>()
@@ -47,6 +47,15 @@ class PlaylistViewModel(): ViewModel() {
     }
 
     suspend fun deletePlaylistById(id: Long) {
+        tracksRepository.deleteTracksByPlaylistId(playlistId = id)
         playlistRepository.deletePlaylistById(id = id)
+    }
+
+    fun getPlaylist(playlistId: Long): Flow<Playlist?> {
+        return playlistRepository.getPlaylist(playlistId = playlistId)
+    }
+
+    suspend fun isExist(track: Track): Track? {
+        return tracksRepository.getTrackByNameAndArtist(track = track).firstOrNull()
     }
 }

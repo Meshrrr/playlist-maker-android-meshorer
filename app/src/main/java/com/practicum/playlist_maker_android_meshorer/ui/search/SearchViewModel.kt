@@ -3,11 +3,8 @@ package com.practicum.playlist_maker_android_meshorer.ui.search
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.practicum.playlist_maker_android_meshorer.creator.Storage
+import com.practicum.playlist_maker_android_meshorer.creator.Creator
 import com.practicum.playlist_maker_android_meshorer.data.dto.Word
-import com.practicum.playlist_maker_android_meshorer.data.network.RetrofitNetworkClient
-import com.practicum.playlist_maker_android_meshorer.data.network.SearchHistoryRepositoryImpl
-import com.practicum.playlist_maker_android_meshorer.data.network.TracksRepositoryImpl
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,18 +13,19 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import okhttp3.Dispatcher
-import okio.IOException
+import java.io.IOException
 
 class SearchViewModel(): ViewModel() {
 
-    private val tracksRepository = TracksRepositoryImpl(scope = viewModelScope)
-    private val searchHistoryRepository = SearchHistoryRepositoryImpl(scope = viewModelScope)
+    private val tracksRepository = Creator.getTracksRepository(viewModelScope)
+    private val searchHistoryRepository = Creator.getSearchHistoryRepository(viewModelScope)
 
     private val _searchQuery = MutableStateFlow("")
     val _searchscreenstate = MutableStateFlow<SearchState>(SearchState.Initial)
 
     val searchscreenstate = _searchscreenstate.asStateFlow()
+
+    private var lastQuery: String = ""
 
     init {
         viewModelScope.launch {
@@ -44,6 +42,7 @@ class SearchViewModel(): ViewModel() {
     }
 
     fun search(whatsearch: String) {
+        lastQuery = whatsearch
         viewModelScope.launch(Dispatchers.IO) {
 
             try {
@@ -55,6 +54,12 @@ class SearchViewModel(): ViewModel() {
             } catch (e: IOException) {
                 _searchscreenstate.value = SearchState.Fail(e.message.toString())
             }
+        }
+    }
+
+    fun searchLastQuery() {
+        if (lastQuery.isNotEmpty()) {
+            search(lastQuery)
         }
     }
 

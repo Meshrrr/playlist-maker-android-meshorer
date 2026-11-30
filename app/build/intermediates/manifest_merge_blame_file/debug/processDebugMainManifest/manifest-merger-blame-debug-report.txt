@@ -8,67 +8,65 @@
 8        android:minSdkVersion="29"
 9        android:targetSdkVersion="36" />
 10
-11    <permission
-11-->[androidx.core:core:1.17.0] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\c43a59775a3dcdac76c9e06b89c72d9a\workspace\transformed\core-1.17.0\AndroidManifest.xml:22:5-24:47
-12        android:name="com.practicum.playlist_maker_android_meshorer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-12-->[androidx.core:core:1.17.0] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\c43a59775a3dcdac76c9e06b89c72d9a\workspace\transformed\core-1.17.0\AndroidManifest.xml:23:9-81
-13        android:protectionLevel="signature" />
-13-->[androidx.core:core:1.17.0] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\c43a59775a3dcdac76c9e06b89c72d9a\workspace\transformed\core-1.17.0\AndroidManifest.xml:24:9-44
-14
-15    <uses-permission android:name="com.practicum.playlist_maker_android_meshorer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-15-->[androidx.core:core:1.17.0] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\c43a59775a3dcdac76c9e06b89c72d9a\workspace\transformed\core-1.17.0\AndroidManifest.xml:26:5-97
-15-->[androidx.core:core:1.17.0] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\c43a59775a3dcdac76c9e06b89c72d9a\workspace\transformed\core-1.17.0\AndroidManifest.xml:26:22-94
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:5:5-67
+11-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:5:22-64
+12
+13    <permission
+13-->[androidx.core:core:1.17.0] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\c43a59775a3dcdac76c9e06b89c72d9a\workspace\transformed\core-1.17.0\AndroidManifest.xml:22:5-24:47
+14        android:name="com.practicum.playlist_maker_android_meshorer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+14-->[androidx.core:core:1.17.0] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\c43a59775a3dcdac76c9e06b89c72d9a\workspace\transformed\core-1.17.0\AndroidManifest.xml:23:9-81
+15        android:protectionLevel="signature" />
+15-->[androidx.core:core:1.17.0] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\c43a59775a3dcdac76c9e06b89c72d9a\workspace\transformed\core-1.17.0\AndroidManifest.xml:24:9-44
 16
-17    <application
-17-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:5:5-27:19
-18        android:allowBackup="true"
-18-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:6:9-35
-19        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-19-->[androidx.core:core:1.17.0] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\c43a59775a3dcdac76c9e06b89c72d9a\workspace\transformed\core-1.17.0\AndroidManifest.xml:28:18-86
-20        android:dataExtractionRules="@xml/data_extraction_rules"
-20-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:7:9-65
-21        android:debuggable="true"
-22        android:extractNativeLibs="false"
-23        android:fullBackupContent="@xml/backup_rules"
-23-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:8:9-54
-24        android:icon="@mipmap/ic_launcher"
-24-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:9:9-43
-25        android:label="@string/app_name"
-25-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:10:9-41
-26        android:roundIcon="@mipmap/ic_launcher_round"
-26-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:11:9-54
-27        android:supportsRtl="true"
-27-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:12:9-35
-28        android:testOnly="true"
-29        android:theme="@style/Theme.Playlistmakerandroidmeshorer" >
-29-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:13:9-66
-30        <activity
-30-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:14:9-24:20
-31            android:name="com.practicum.playlist_maker_android_meshorer.ui.activity.MainActivity"
-31-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:15:13-53
-32            android:exported="true"
-32-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:16:13-36
-33            android:label="@string/app_name"
-33-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:17:13-45
-34            android:theme="@style/Theme.Playlistmakerandroidmeshorer" >
-34-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:18:13-70
-35            <intent-filter>
-35-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:19:13-23:29
-36                <action android:name="android.intent.action.MAIN" />
-36-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:20:17-69
-36-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:20:25-66
-37
-38                <category android:name="android.intent.category.LAUNCHER" />
-38-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:22:17-77
-38-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:22:27-74
-39            </intent-filter>
-40        </activity>
-41        <activity android:name="ui.search.SearchScreen" />
-41-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:25:9-58
-41-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:25:19-56
-42        <activity android:name="ui.settings.SettingsScreen" />
-42-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:26:9-62
-42-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:26:19-60
+17    <uses-permission android:name="com.practicum.playlist_maker_android_meshorer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+17-->[androidx.core:core:1.17.0] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\c43a59775a3dcdac76c9e06b89c72d9a\workspace\transformed\core-1.17.0\AndroidManifest.xml:26:5-97
+17-->[androidx.core:core:1.17.0] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\c43a59775a3dcdac76c9e06b89c72d9a\workspace\transformed\core-1.17.0\AndroidManifest.xml:26:22-94
+18
+19    <application
+19-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:7:5-27:19
+20        android:allowBackup="true"
+20-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:8:9-35
+21        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+21-->[androidx.core:core:1.17.0] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\c43a59775a3dcdac76c9e06b89c72d9a\workspace\transformed\core-1.17.0\AndroidManifest.xml:28:18-86
+22        android:dataExtractionRules="@xml/data_extraction_rules"
+22-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:9:9-65
+23        android:debuggable="true"
+24        android:extractNativeLibs="false"
+25        android:fullBackupContent="@xml/backup_rules"
+25-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:10:9-54
+26        android:icon="@mipmap/ic_launcher"
+26-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:11:9-43
+27        android:label="@string/app_name"
+27-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:12:9-41
+28        android:roundIcon="@mipmap/ic_launcher_round"
+28-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:13:9-54
+29        android:supportsRtl="true"
+29-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:14:9-35
+30        android:testOnly="true"
+31        android:theme="@style/Theme.Playlistmakerandroidmeshorer" >
+31-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:15:9-66
+32        <activity
+32-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:16:9-26:20
+33            android:name="com.practicum.playlist_maker_android_meshorer.ui.activity.MainActivity"
+33-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:17:13-53
+34            android:exported="true"
+34-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:18:13-36
+35            android:label="@string/app_name"
+35-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:19:13-45
+36            android:theme="@style/Theme.Playlistmakerandroidmeshorer" >
+36-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:20:13-70
+37            <intent-filter>
+37-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:21:13-25:29
+38                <action android:name="android.intent.action.MAIN" />
+38-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:22:17-69
+38-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:22:25-66
+39
+40                <category android:name="android.intent.category.LAUNCHER" />
+40-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:24:17-77
+40-->C:\Users\Meshrr\AndroidStudioProjects\Playlistmakerandroidmeshorer\app\src\main\AndroidManifest.xml:24:27-74
+41            </intent-filter>
+42        </activity>
 43        <activity
 43-->[androidx.compose.ui:ui-test-manifest:1.9.2] C:\Users\Meshrr\.gradle\caches\9.2.1\transforms\9f40ed12c5fab56ca1eb9da364d1f632\workspace\transformed\ui-test-manifest-1.9.2\AndroidManifest.xml:23:9-26:79
 44            android:name="androidx.activity.ComponentActivity"

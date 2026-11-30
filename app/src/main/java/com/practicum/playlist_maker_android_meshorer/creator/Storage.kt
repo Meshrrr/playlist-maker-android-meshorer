@@ -58,7 +58,7 @@ class Storage {
 
     fun search(request: String): List<TrackDto> {
         val result = listTracks.filter {
-            it.trackName.lowercase().contains(request.lowercase())
+            it.trackName.orEmpty().lowercase().contains(request.lowercase())
         }
 
         return result

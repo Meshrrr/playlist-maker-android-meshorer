@@ -35,7 +35,8 @@ import com.practicum.playlist_maker_android_meshorer.R
 fun Main_screen(
     navigateToSearch: () -> Unit,
     navigateToSettings: () -> Unit,
-    navigateToPlaylists: () -> Unit
+    navigateToPlaylists: () -> Unit,
+    navigateToFavorites: () -> Unit,
 ) {
     val context = LocalContext.current
     Box(modifier = Modifier.fillMaxSize().background(Color(55, 114, 231)))
@@ -79,7 +80,7 @@ fun Main_screen(
                 ButtonFields(button_description = stringResource(R.string.featured_info),
                     painter = painterResource(id = R.drawable.like_icon))
                 {
-
+                    navigateToFavorites()
                 }
 
                 ButtonFields(button_description = stringResource(R.string.settings_info),
@@ -126,9 +127,12 @@ private fun ButtonFields(button_description: String, painter: Painter, onClick: 
 @Preview(showSystemUi = true)
 @Composable
 private fun MainScreenPreview() {
-    Main_screen(navigateToSearch = {},
+    Main_screen(
+        navigateToSearch = {},
         navigateToSettings = {},
-        navigateToPlaylists = {})
+        navigateToPlaylists = {},
+        navigateToFavorites = {},
+    )
 
 }
 
